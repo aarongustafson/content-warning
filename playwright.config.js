@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
+	use: { trace: 'retain-on-failure' },
 	testDir: './test/browser',
 	fullyParallel: true,
 	workers: 2,
