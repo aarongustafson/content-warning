@@ -3,6 +3,7 @@
  *
  * @element content-warning
  *
+ * @attr {string} hidden - Native host attribute, removed on every connection regardless of its value. Enhanced hiding is managed inside the shadow root after render, initially on the next animation frame; uninterrupted hiding and Reader Mode exclusion are not guaranteed. Not observed for ongoing updates; refresh() does not consume it. Does not provide hidden="until-found" support.
  * @attr {string} type - Space-separated list of warning types (e.g., "violence spoilers")
  * @attr {string} reveal-label - Complete label template supporting {type}.
  * @attr {string} type-label - Fallback type text for an absent or empty type.
