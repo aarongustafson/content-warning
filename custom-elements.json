@@ -144,6 +144,15 @@
 					],
 					"attributes": [
 						{
+							"name": "hidden",
+							"type": { "text": "string" },
+							"inheritedFrom": {
+								"name": "HTMLElement",
+								"package": "global:"
+							},
+							"description": "Native host attribute, removed on every connection regardless of its value. Enhanced hiding is managed inside the shadow root after render, initially on the next animation frame; uninterrupted hiding and Reader Mode exclusion are not guaranteed. Not observed for ongoing updates; refresh() does not consume it. Does not provide hidden=\"until-found\" support."
+						},
+						{
 							"name": "reveal-label",
 							"type": { "text": "string" },
 							"fieldName": "revealLabel",

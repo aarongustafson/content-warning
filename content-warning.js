@@ -55,6 +55,7 @@ function sharedLabels(document) {
  *
  * @element content-warning
  *
+ * @attr {string} hidden - Native host attribute, removed on every connection regardless of its value. Enhanced hiding is managed inside the shadow root after render, initially on the next animation frame; uninterrupted hiding and Reader Mode exclusion are not guaranteed. Not observed for ongoing updates; refresh() does not consume it. Does not provide hidden="until-found" support.
  * @attr {string} type - Space-separated list of warning types (e.g., "violence spoilers")
  * @attr {string} reveal-label - Complete button label; supports literal {type} substitution.
  * @attr {string} type-label - Fallback for {type} when type is absent or empty (default: "content").
@@ -216,9 +217,9 @@ export class ContentWarningElement extends HTMLElement {
 	}
 
 	connectedCallback() {
-		// Remove hidden attribute if present (used for Reader Mode safety)
-		// Authors can add hidden to prevent Reader Mode from extracting content
-		// Component removes it on boot and takes over with Shadow DOM hiding
+		// Consume host hidden on every connection, regardless of its value.
+		// Initial shadow hiding follows on the next frame, not uninterrupted.
+		// Reader Mode exclusion depends on the reading tool.
 		if (this.hasAttribute('hidden')) {
 			this.removeAttribute('hidden');
 		}

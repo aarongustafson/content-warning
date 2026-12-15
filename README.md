@@ -89,6 +89,10 @@ connects, it removes the host’s `hidden` attribute, then renders its warning o
 the next animation frame. The enhanced hiding mode below takes over after render;
 this isn’t a guarantee of uninterrupted hiding during initialization.
 
+On every connection, the component removes `hidden` if present, regardless of
+its value. It doesn’t observe later changes to the host attribute, and `refresh()`
+doesn’t consume it. This behavior doesn’t provide `hidden="until-found"` support.
+
 Reader Mode tools may extract the page before or after JavaScript runs and may
 handle hidden or shadow content differently. Authored `hidden` helps tools that
 honor native hidden content, but neither mode guarantees exclusion from every
@@ -147,14 +151,14 @@ Blur changes the enhanced presentation, not the pre-upgrade fallback.
 
 ## Attributes
 
-| Attribute      | Type      | Default              | Description                                                                |
-| -------------- | --------- | -------------------- | -------------------------------------------------------------------------- |
-| `type`         | `string`  | `"content"`          | Space-separated list of warning types (e.g., "violence spoilers nsfw")     |
-| `reveal-label` | `string`  | absent               | Complete visible button label, also its accessible name; supports `{type}` |
-| `type-label`   | `string`  | `"content"` fallback | Text to use when `type` is missing or empty                                |
-| `inline`       | `boolean` | `false`              | Display the warning inline instead of as a block overlay                   |
-| `blur`         | `boolean` | `false`              | Blur slotted elements instead of using native hiding after render          |
-| `hidden`       | `boolean` | `false`              | Native pre-upgrade hiding; removed when the component connects             |
+| Attribute      | Type      | Default              | Description                                                                 |
+| -------------- | --------- | -------------------- | --------------------------------------------------------------------------- |
+| `type`         | `string`  | `"content"`          | Space-separated list of warning types (e.g., "violence spoilers nsfw")      |
+| `reveal-label` | `string`  | absent               | Complete visible button label, also its accessible name; supports `{type}`  |
+| `type-label`   | `string`  | `"content"` fallback | Text to use when `type` is missing or empty                                 |
+| `inline`       | `boolean` | `false`              | Display the warning inline instead of as a block overlay                    |
+| `blur`         | `boolean` | `false`              | Blur slotted elements instead of using native hiding after render           |
+| `hidden`       | `string`  | absent               | Native pre-upgrade hiding; removed on every connection, regardless of value |
 
 Without a template, the existing “Content Warning: {type} Click to reveal”
 presentation remains unchanged. See [deprecated label fragments](#deprecated-label-fragments)

@@ -40,6 +40,32 @@ describe('published styling contracts', () => {
 		).toBe('boolean');
 	});
 
+	it('documents consumed native hidden with its provenance and connection-only behavior', () => {
+		const hidden = declaration.attributes.find(
+			(attribute) => attribute.name === 'hidden',
+		);
+		expect(hidden).toMatchObject({
+			type: { text: 'string' },
+			inheritedFrom: { name: 'HTMLElement', package: 'global:' },
+		});
+		expect(hidden).not.toHaveProperty('fieldName');
+		expect(
+			declaration.members.some((member) => member.name === 'hidden'),
+		).toBe(false);
+		expect(hidden.description).toMatch(
+			/removed on every connection regardless of its value/,
+		);
+		expect(hidden.description).toContain(
+			'Not observed for ongoing updates; refresh() does not consume it.',
+		);
+		expect(source).toContain(
+			`@attr {string} hidden - ${hidden.description}`,
+		);
+		expect(types).toContain(
+			`@attr {string} hidden - ${hidden.description}`,
+		);
+	});
+
 	it('keeps class-only exports distinct from automatic registration', () => {
 		const classes = manifest.modules.find(
 			(module) => module.path === 'content-warning.js',
