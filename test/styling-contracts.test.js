@@ -282,7 +282,7 @@ describe('authored demo examples', () => {
 				.flatMap((code) =>
 					[
 						...code.textContent.matchAll(
-							/<script\b[^>]*>([\s\S]*?)<\/script>/g,
+							/<script\b[^>]*>([\s\S]*?)<\/script>/gi,
 						),
 					].map((match) => match[1]),
 				)

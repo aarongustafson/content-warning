@@ -3,7 +3,7 @@ export function mount(root) {
 	const status = root.querySelector('#status');
 	const update = (revealed, type) => {
 		status.textContent = revealed
-			? status.dataset.revealedMessage.replaceAll('{type}', type)
+			? status.dataset.revealedMessage.replaceAll('{type}', () => type)
 			: status.dataset.hiddenMessage;
 	};
 	update(warning.revealed, warning.getAttribute('type') || '');
