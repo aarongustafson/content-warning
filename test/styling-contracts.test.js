@@ -278,18 +278,14 @@ describe('authored demo examples', () => {
 					'script[type="module"]:not([src])',
 				),
 			].find((script) => script.textContent.includes('https://'));
-			const displayed = [...template.content.querySelectorAll('pre code')]
-				.flatMap((code) =>
-					[
-						...code.textContent.matchAll(
-							/<script\b[^>]*>([\s\S]*?)<\/script>/gi,
-						),
-					].map((match) => match[1]),
-				)
-				.find((code) => code.includes('https://'));
+			const displayed = [
+				...template.content.querySelectorAll('pre code'),
+			].find((code) => code.textContent.includes('https://'));
 			expect(displayed).toBeDefined();
 			const normalize = (text) => text.replace(/\s+/g, ' ').trim();
-			expect(normalize(displayed)).toBe(normalize(module.textContent));
+			expect(normalize(displayed.textContent)).toContain(
+				normalize(module.outerHTML),
+			);
 		});
 	}
 });
