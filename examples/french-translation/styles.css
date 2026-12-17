@@ -1,0 +1,8 @@
+.french-warning::part(button) {
+	background: #111;
+	color: #fff;
+}
+.french-warning::part(label) {
+	font-weight: bold;
+	color: #ffeb3b;
+}

@@ -1,0 +1,13 @@
+{
+	"id": "custom-blur-amount",
+	"title": "Custom Blur Amount",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Custom Blur Amount code 7", "live": "Live example" },
+	"live": { "html": "example.html", "styles": ["styles.css"] },
+	"sources": [
+		{ "file": "styles.css", "language": "css" },
+		{ "file": "example.html", "language": "html" }
+	]
+}

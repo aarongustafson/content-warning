@@ -1,0 +1,14 @@
+{
+	"id": "esm-inline-warning",
+	"title": "Inline Content Warning",
+	"description": "inline-warning-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Inline Content Warning code 2",
+		"live": "Live example"
+	},
+	"live": { "html": "inline-warning.html" },
+	"sources": [{ "file": "inline-warning.html", "language": "html" }],
+	"storybook": false
+}

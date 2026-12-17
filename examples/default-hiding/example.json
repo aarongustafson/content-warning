@@ -1,0 +1,13 @@
+{
+	"id": "default-hiding",
+	"title": "Default Mode (Dark Overlay)",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Default Mode (Dark Overlay) code 5",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

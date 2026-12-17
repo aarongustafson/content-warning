@@ -1,0 +1,13 @@
+{
+	"id": "styled-button-text",
+	"title": "Styled Button Text",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Styled Button Text code 10", "live": "Live example" },
+	"live": { "html": "example.html", "styles": ["styles.css"] },
+	"sources": [
+		{ "file": "styles.css", "language": "css" },
+		{ "file": "example.html", "language": "html" }
+	]
+}

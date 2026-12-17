@@ -1,4 +1,7 @@
-import { readFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const source = await readFile('content-warning.js', 'utf8');
@@ -119,10 +122,33 @@ describe('published styling contracts', () => {
 });
 
 it('identifies the component in the generated site-root page title', async () => {
-	const workflow = await readFile('.github/workflows/pages.yml', 'utf8');
 	const pkg = JSON.parse(await readFile('package.json', 'utf8'));
-	const title = workflow.match(/<title>(.*?)<\/title>/s)?.[1];
-	expect(title).toBe(pkg.name.split('/').pop());
+	const { buildPages } = await import(
+		pathToFileURL(resolve('scripts/build-pages.js')).href
+	);
+	const root = await mkdtemp(resolve(tmpdir(), 'content-warning-pages-'));
+	try {
+		for (const file of [
+			'examples',
+			'demo',
+			'package.json',
+			'README.md',
+			'LICENSE',
+			'index.js',
+			'define.js',
+			'content-warning.js',
+			'custom-elements.json',
+		]) {
+			await cp(file, resolve(root, file), { recursive: true });
+		}
+		const output = await buildPages({ cwd: root });
+		const html = await readFile(resolve(output, 'index.html'), 'utf8');
+		expect(html.match(/<title>(.*?)<\/title>/s)?.[1]).toBe(
+			pkg.name.split('/').pop(),
+		);
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
 });
 
 it('trims block-edge margins inside demo sections', async () => {
@@ -257,8 +283,8 @@ describe('authored demo examples', () => {
 			].find((code) => code.textContent.includes('https://'));
 			expect(displayed).toBeDefined();
 			const normalize = (text) => text.replace(/\s+/g, ' ').trim();
-			expect(normalize(displayed.textContent)).toBe(
-				normalize(module.textContent),
+			expect(normalize(displayed.textContent)).toContain(
+				normalize(module.outerHTML),
 			);
 		});
 	}

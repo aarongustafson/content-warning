@@ -1,0 +1,13 @@
+{
+	"id": "spanish-translation",
+	"title": "Spanish Translation",
+	"description": "description.html",
+	"lang": "es",
+	"dir": "ltr",
+	"labels": {
+		"code": "Traducción al español, código 12",
+		"live": "Ejemplo en vivo"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

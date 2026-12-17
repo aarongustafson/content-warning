@@ -1,0 +1,16 @@
+{
+	"id": "tracking-reveals",
+	"title": "Tracking Reveals",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Tracking Reveals code 11", "live": "Live example" },
+	"live": {
+		"html": "example.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "behavior.js", "language": "javascript" }
+	]
+}

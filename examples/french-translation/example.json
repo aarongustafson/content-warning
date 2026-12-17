@@ -1,0 +1,16 @@
+{
+	"id": "french-translation",
+	"title": "French Translation",
+	"description": "description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Traduction française, code 13",
+		"live": "Exemple interactif"
+	},
+	"live": { "html": "example.html", "styles": ["styles.css"] },
+	"sources": [
+		{ "file": "styles.css", "language": "css" },
+		{ "file": "example.html", "language": "html" }
+	]
+}

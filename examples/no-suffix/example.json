@@ -1,0 +1,10 @@
+{
+	"id": "no-suffix",
+	"title": "A Shorter Label",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "A Shorter Label code", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

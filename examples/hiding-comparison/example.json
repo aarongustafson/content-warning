@@ -1,0 +1,16 @@
+{
+	"id": "hiding-comparison",
+	"title": "Comparison",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Comparison code 8", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"include": ["L4-L6", "L10-L12"]
+		}
+	]
+}

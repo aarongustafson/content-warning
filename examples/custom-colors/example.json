@@ -1,0 +1,13 @@
+{
+	"id": "custom-colors",
+	"title": "Custom Colors",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Custom Colors code 9", "live": "Live example" },
+	"live": { "html": "example.html", "styles": ["styles.css"] },
+	"sources": [
+		{ "file": "styles.css", "language": "css" },
+		{ "file": "example.html", "language": "html" }
+	]
+}

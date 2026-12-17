@@ -37,6 +37,7 @@
 				component adds a native reveal button. Reader Mode tools may
 				still extract content; this isn’t an access-control mechanism.
 			</p>
+
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/content-warning/blob/main/README.md"
@@ -45,34 +46,39 @@
 				<a href="https://github.com/aarongustafson/content-warning"
 					>View on GitHub</a
 				>
+
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
+				hidden
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
 				data-off-label="Off"
-				hidden
 			>
-				<button type="button" aria-pressed="false">
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true"></span>
+					<span data-tabs-state aria-hidden="true">Off</span>
 				</button>
 				<p>
-					Your choice is saved in this browser across demos on this
-					site that support tabs.
+					Your choice is saved for other component demos on this site
+					that support tabs.
 				</p>
 			</div>
 			<p
 				id="demo-tabs-status"
 				class="enhancement-status"
-				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
-				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 				role="status"
 				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
 
@@ -84,10 +90,9 @@
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
-			<!-- Basic Block Example -->
 			<section id="block-warnings">
 				<h2>Block Content Warning</h2>
 				<p>
@@ -96,8 +101,7 @@
 					<a href="#shared-labels">Shared Labels</a> to reuse a
 					template across warnings.
 				</p>
-
-				<div class="demo-section" id="single-warning-type">
+				<section class="demo-section" id="single-warning-type">
 					<h3>Single Warning Type</h3>
 					<p>
 						Wrap the content and set <code>type</code> to name the
@@ -105,6 +109,7 @@
 						reveal it. Without JavaScript, authored
 						<code>hidden</code> keeps this content hidden.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -115,16 +120,17 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Single Warning Type code 1"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="violence" hidden&gt;</mark>
+									aria-label="Single Warning Type code 1"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;violence&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This content contains graphic violence.&lt;/p&gt;
   &lt;p&gt;The scene describes a battle and its aftermath.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
-								<content-warning type="violence" hidden>
+								<content-warning type="violence" hidden="">
 									<p>
 										This content contains graphic violence.
 									</p>
@@ -136,13 +142,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="multiple-warning-types">
+				</section>
+				<section class="demo-section" id="multiple-warning-types">
 					<h3>Multiple Warning Types</h3>
 					<p>
 						Use space-separated types for multiple warning
 						categories.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -153,18 +160,22 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Multiple Warning Types code 2"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="violence spoilers nsfw" hidden&gt;</mark>
+									aria-label="Multiple Warning Types code 2"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;violence spoilers nsfw&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;Contains violence, spoilers, and mature content.&lt;/p&gt;
-  &lt;p&gt;The protagonist dies in the final battle, sacrificing themselves to save their friends.&lt;/p&gt;
+  &lt;p&gt;
+    The protagonist dies in the final battle, sacrificing themselves to save
+    their friends.
+  &lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<content-warning
 									type="violence spoilers nsfw"
-									hidden
+									hidden=""
 								>
 									<p>
 										Contains violence, spoilers, and mature
@@ -179,15 +190,12 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Inline Content Warning -->
 			<section id="inline-warnings">
 				<h2>Inline Content Warning</h2>
 				<p>An inline content warning that works within text flow.</p>
-
-				<div class="demo-section" id="inline-usage">
+				<section class="demo-section" id="inline-usage">
 					<h3>Inline Usage</h3>
 					<p>
 						Add <code>inline</code> to place the button within a
@@ -196,6 +204,7 @@
 						<code>hidden</code> if that fallback would expose
 						content you need to conceal.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -206,32 +215,32 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Inline Usage code 3"
 									tabindex="0"
+									aria-label="Inline Usage code 3"
+									data-language="html"
 								><code>&lt;p&gt;
   The character dies in
-  <mark>&lt;content-warning type="spoilers" inline&gt;</mark>
-    episode 5
-  <mark>&lt;/content-warning&gt;</mark>.
+  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>episode 5<mark>&lt;/content-warning&gt;</mark>.
 &lt;/p&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<p>
 									The character dies in
-									<content-warning type="spoilers" inline
+									<content-warning type="spoilers" inline=""
 										>episode 5</content-warning
 									>.
 								</p>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="multiple-inline-warnings">
+				</section>
+				<section class="demo-section" id="multiple-inline-warnings">
 					<h3>Multiple Inline Warnings</h3>
 					<p>
 						You can have multiple inline warnings in one sentence.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -242,22 +251,24 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Multiple Inline Warnings code 4"
 									tabindex="0"
+									aria-label="Multiple Inline Warnings code 4"
+									data-language="html"
 								><code>&lt;p&gt;
-  <mark>&lt;content-warning type="spoilers" inline&gt;</mark>Jon<mark>&lt;/content-warning&gt;</mark>
-  meets <mark>&lt;content-warning type="spoilers" inline&gt;</mark>Daenerys<mark>&lt;/content-warning&gt;</mark>
+  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>Jon<mark>&lt;/content-warning&gt;</mark>
+  meets
+  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>Daenerys<mark>&lt;/content-warning&gt;</mark>
   in season 7.
 &lt;/p&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<p>
-									<content-warning type="spoilers" inline
+									<content-warning type="spoilers" inline=""
 										>Jon</content-warning
 									>
 									meets
-									<content-warning type="spoilers" inline
+									<content-warning type="spoilers" inline=""
 										>Daenerys</content-warning
 									>
 									in season 7.
@@ -265,18 +276,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Content Hiding Modes -->
 			<section id="hiding-modes">
 				<h2>Content Hiding Modes</h2>
 				<p>
 					The component offers two modes for hiding content, each with
 					different trade-offs.
 				</p>
-
-				<div class="demo-section" id="default-hiding">
+				<section class="demo-section" id="default-hiding">
 					<h3>Default Mode (Dark Overlay)</h3>
 					<p>
 						After render, the component applies
@@ -289,6 +297,7 @@
 						<code>hidden</code> hides the whole element before
 						upgrade; Reader Mode behavior still varies across tools.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -299,9 +308,10 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Default Mode (Dark Overlay) code 5"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="sensitive content" hidden&gt;</mark>
+									aria-label="Default Mode (Dark Overlay) code 5"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;sensitive content&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;The overlay covers this content until you reveal it.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
@@ -309,7 +319,7 @@
 							<div class="demo" data-demo-label="Live example">
 								<content-warning
 									type="sensitive content"
-									hidden
+									hidden=""
 								>
 									<p>
 										The overlay covers this content until
@@ -319,8 +329,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="blur-mode">
+				</section>
+				<section class="demo-section" id="blur-mode">
 					<h3>Blur Mode (Visual Only)</h3>
 					<p>
 						Content is visually obscured with CSS blur but remains
@@ -335,6 +345,7 @@
 							Mode.</strong
 						>
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -345,15 +356,20 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Blur Mode (Visual Only; Not Guaranteed Hidden from Reader Mode) code 6"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="spoilers" blur hidden&gt;</mark>
+									aria-label="Blur Mode (Visual Only; Not Guaranteed Hidden from Reader Mode) code 6"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This content is blurred visually and may be extracted by Reader Mode.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
-								<content-warning type="spoilers" blur hidden>
+								<content-warning
+									type="spoilers"
+									blur=""
+									hidden=""
+								>
 									<p>
 										This content is blurred visually and may
 										be extracted by Reader Mode.
@@ -362,14 +378,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="custom-blur-amount">
+				</section>
+				<section class="demo-section" id="custom-blur-amount">
 					<h3>Custom Blur Amount</h3>
 					<p>
 						Adjust the blur intensity using the
 						<code>--content-warning-blur-amount</code> CSS custom
 						property.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -380,43 +397,35 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Custom Blur Amount code 7"
 									tabindex="0"
+									aria-label="Custom Blur Amount code 7"
+									data-language="html"
 								><code>&lt;style&gt;
-  .light-blur {
-    --content-warning-blur-amount: 5px;
-  }
-  .heavy-blur {
-    --content-warning-blur-amount: 20px;
-  }
+<mark>.light-blur {
+  --content-warning-blur-amount: 5px;
+}
+.heavy-blur {
+  --content-warning-blur-amount: 20px;
+}</mark>
 &lt;/style&gt;
 
-<mark>&lt;content-warning type="spoilers" blur class="light-blur" hidden&gt;</mark>
+<mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; class=&quot;light-blur&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;Lightly blurred content (5px blur)&lt;/p&gt;
   &lt;p&gt;Text is more readable through the blur.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark>
-
-&lt;br&gt;&lt;br&gt;
-<mark>&lt;content-warning type="spoilers" blur class="heavy-blur" hidden&gt;</mark>
+&lt;br /&gt;&lt;br /&gt;
+<mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; class=&quot;heavy-blur&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;Heavily blurred content (20px blur)&lt;/p&gt;
   &lt;p&gt;Text is much harder to read through the blur.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
-								<style>
-									.light-blur {
-										--content-warning-blur-amount: 5px;
-									}
-									.heavy-blur {
-										--content-warning-blur-amount: 20px;
-									}
-								</style>
 								<content-warning
 									type="spoilers"
-									blur
+									blur=""
 									class="light-blur"
-									hidden
+									hidden=""
 								>
 									<p>Lightly blurred content (5px blur)</p>
 									<p>
@@ -426,9 +435,9 @@
 								<br /><br />
 								<content-warning
 									type="spoilers"
-									blur
+									blur=""
 									class="heavy-blur"
-									hidden
+									hidden=""
 								>
 									<p>Heavily blurred content (20px blur)</p>
 									<p>
@@ -439,14 +448,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="hiding-comparison">
+				</section>
+				<section class="demo-section" id="hiding-comparison">
 					<h3>Comparison</h3>
 					<p>
 						Compare the dark overlay with visual blur. Both block
 						warnings keep the paragraphs’ layout before reveal; blur
 						lets their shapes show around the button.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -457,53 +467,56 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Comparison code 8"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="test" hidden&gt;</mark>
+									aria-label="Comparison code 8"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;test&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;Content covered by the overlay.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark>
-
-<mark>&lt;content-warning type="test" blur hidden&gt;</mark>
+<mark>&lt;content-warning type=&quot;test&quot; blur=&quot;&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;Visually blurred content.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
-							<div
-								class="demo demo-comparison"
-								data-demo-label="Live example"
-							>
-								<div>
-									<h4 style="margin-top: 0">
-										Default (Overlay)
-									</h4>
-									<content-warning type="test" hidden>
-										<p>Content covered by the overlay.</p>
-									</content-warning>
-								</div>
-								<div>
-									<h4 style="margin-top: 0">Blur Mode</h4>
-									<content-warning type="test" blur hidden>
-										<p>Visually blurred content.</p>
-									</content-warning>
+							<div class="demo" data-demo-label="Live example">
+								<div class="demo-comparison">
+									<div id="hiding-comparison-overlay">
+										<h4 style="margin-top: 0">
+											Default (Overlay)
+										</h4>
+										<content-warning type="test" hidden="">
+											<p>
+												Content covered by the overlay.
+											</p>
+										</content-warning>
+									</div>
+									<div id="hiding-comparison-blur">
+										<h4 style="margin-top: 0">Blur Mode</h4>
+										<content-warning
+											type="test"
+											blur=""
+											hidden=""
+										>
+											<p>Visually blurred content.</p>
+										</content-warning>
+									</div>
 								</div>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Custom Styling -->
 			<section id="custom-styling">
 				<h2>Custom Styling</h2>
 				<p>Customize the appearance using CSS Shadow Parts.</p>
-
-				<div class="demo-section" id="custom-colors">
+				<section class="demo-section" id="custom-colors">
 					<h3>Custom Colors</h3>
 					<p>
 						Set both button colors to keep the label on an opaque
 						backplate. The overlay can have a separate background;
 						keep the focus outline visible.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -514,44 +527,33 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Custom Colors code 9"
 									tabindex="0"
+									aria-label="Custom Colors code 9"
+									data-language="html"
 								><code>&lt;style&gt;
-  .custom-warning::part(overlay) {
-    background: rgba(139, 0, 0, 0.95);
-  }
-  .custom-warning::part(button) {
-    color: #fff;
-    border: 3px solid #ff6b6b;
-    padding: 2rem;
-    background: #260000;
-    border-radius: 0.5rem;
-  }
+<mark>.custom-warning::part(overlay) {
+  background: rgba(139, 0, 0, 0.95);
+}
+.custom-warning::part(button) {
+  color: #fff;
+  border: 3px solid #ff6b6b;
+  padding: 2rem;
+  background: #260000;
+  border-radius: 0.5rem;
+}</mark>
 &lt;/style&gt;
 
-<mark>&lt;content-warning type="horror" class="custom-warning" hidden&gt;</mark>
+<mark>&lt;content-warning type=&quot;horror&quot; class=&quot;custom-warning&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This is scary content with custom styling!&lt;/p&gt;
   &lt;p&gt;The dark red background and red border make it stand out.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
-								<style>
-									.custom-warning::part(overlay) {
-										background: rgba(139, 0, 0, 0.95);
-									}
-									.custom-warning::part(button) {
-										color: #fff;
-										border: 3px solid #ff6b6b;
-										padding: 2rem;
-										background: #260000;
-										border-radius: 0.5rem;
-									}
-								</style>
 								<content-warning
 									type="horror"
 									class="custom-warning"
-									hidden
+									hidden=""
 								>
 									<p>
 										This is scary content with custom
@@ -565,10 +567,11 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="styled-button-text">
+				</section>
+				<section class="demo-section" id="styled-button-text">
 					<h3>Styled Button Text</h3>
 					<p>Style the button text and appearance.</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -579,59 +582,49 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Styled Button Text code 10"
 									tabindex="0"
+									aria-label="Styled Button Text code 10"
+									data-language="html"
 								><code>&lt;style&gt;
-  .styled-parts::part(button) {
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-weight: 900;
-    background: #333;
-    color: #fff;
-    border-radius: 0.5rem;
-  }
+<mark>.styled-parts::part(button) {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 900;
+  background: #333;
+  color: #fff;
+  border-radius: 0.5rem;
+}</mark>
 &lt;/style&gt;
 
-<mark>&lt;content-warning type="mature" class="styled-parts" hidden&gt;</mark>
+<mark>&lt;content-warning type=&quot;mature&quot; class=&quot;styled-parts&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This content is for mature audiences.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
-								<style>
-									.styled-parts::part(button) {
-										text-transform: uppercase;
-										letter-spacing: 0.15em;
-										font-weight: 900;
-										background: #333;
-										color: #fff;
-										border-radius: 0.5rem;
-									}
-								</style>
 								<content-warning
 									type="mature"
 									class="styled-parts"
-									hidden
+									hidden=""
 								>
 									<p>This content is for mature audiences.</p>
 								</content-warning>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-			<!-- Event Handling -->
 			<section id="event-handling">
 				<h2>Event Handling</h2>
 				<p>Listen for the revealed event to track user interactions.</p>
-
-				<div class="demo-section" id="tracking-reveals">
+				<section class="demo-section" id="tracking-reveals">
 					<h3>Tracking Reveals</h3>
 					<p>
 						Activate the warning to update the status below it. The
 						event fires once per reveal and supplies the authored
 						<code>type</code>.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -642,19 +635,36 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Tracking Reveals code 11"
 									tabindex="0"
-								><code><mark>&lt;content-warning type="spoilers" id="tracked" hidden&gt;</mark>
+									aria-label="Tracking Reveals code 11"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;spoilers&quot; id=&quot;tracked&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This is the secret content that was revealed!&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark>
-&lt;p id="status"&gt;Status: Hidden&lt;/p&gt;
+&lt;p
+  id=&quot;status&quot;
+  data-hidden-message=&quot;Status: Hidden&quot;
+  data-revealed-message=&quot;Status: Revealed ({type})&quot;
+&gt;
+  Status: Hidden
+&lt;/p&gt;
 
-&lt;script&gt;
-  document.getElementById('tracked')
-    .addEventListener('content-warning:revealed', (e) => {
-      document.getElementById('status').textContent =
-        `Status: Revealed (${e.detail.type})`;
-    });
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const warning = root.querySelector('#tracked');
+  const status = root.querySelector('#status');
+  const update = (revealed, type) =&gt; {
+    status.textContent = revealed
+      ? status.dataset.revealedMessage.replaceAll('{type}', () =&gt; type)
+      : status.dataset.hiddenMessage;
+  };
+  update(warning.revealed, warning.getAttribute('type') || '');
+  const onReveal = (event) =&gt; update(true, event.detail.type);
+  warning.addEventListener('content-warning:revealed', onReveal);
+  return () =&gt;
+    warning.removeEventListener('content-warning:revealed', onReveal);
+}</mark>
+<mark>mount(document);</mark>
 &lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -662,34 +672,25 @@
 								<content-warning
 									type="spoilers"
 									id="tracked"
-									hidden
+									hidden=""
 								>
 									<p>
 										This is the secret content that was
 										revealed!
 									</p>
 								</content-warning>
-								<p id="status">Status: Hidden</p>
-								<script>
-									document
-										.getElementById('tracked')
-										.addEventListener(
-											'content-warning:revealed',
-											(e) => {
-												document.getElementById(
-													'status',
-												).textContent =
-													`Status: Revealed (${e.detail.type})`;
-											},
-										);
-								</script>
+								<p
+									id="status"
+									data-hidden-message="Status: Hidden"
+									data-revealed-message="Status: Revealed ({type})"
+								>
+									Status: Hidden
+								</p>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Internationalization -->
 			<section id="labels-and-translations">
 				<h2>Labels and Translations</h2>
 				<p>
@@ -705,14 +706,14 @@
 					>
 					for shared defaults, precedence, and recovery.
 				</p>
-
-				<div class="demo-section" id="custom-vocabulary">
+				<section class="demo-section" id="custom-vocabulary">
 					<h3>Use Your Application’s Vocabulary</h3>
 					<p>
 						Write the whole phrase to fit a review workflow,
 						including its punctuation. This changes the label, not
 						the reveal behavior.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -723,12 +724,14 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Custom vocabulary code"
 									tabindex="0"
+									aria-label="Custom vocabulary code"
+									data-language="html"
 								><code><mark>&lt;content-warning
-  type="plot details"
-  reveal-label="Review note: {type}. Show details"
-  hidden&gt;</mark>
+  type=&quot;plot details&quot;
+  reveal-label=&quot;Review note: {type}. Show details&quot;
+  hidden=&quot;&quot;
+&gt;</mark>
   &lt;p&gt;The review discusses the ending.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
@@ -737,22 +740,22 @@
 								<content-warning
 									type="plot details"
 									reveal-label="Review note: {type}. Show details"
-									hidden
+									hidden=""
 								>
 									<p>The review discusses the ending.</p>
 								</content-warning>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="spanish-translation">
+				</section>
+				<section class="demo-section" id="spanish-translation">
 					<h3>Spanish Translation</h3>
 					<p>
 						The warning and image alternative inherit Spanish from
 						their containing element. This photo is a placeholder,
 						not a graphic image.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -763,17 +766,20 @@
 								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
 									aria-label="Traducción al español, código 12"
 									lang="es"
 									data-language="html"
-									tabindex="0"
 								><code><mark>&lt;content-warning
-  type="violencia gore"
-  reveal-label="Advertencia: {type}. Mostrar contenido"
-  hidden
+  type=&quot;violencia gore&quot;
+  reveal-label=&quot;Advertencia: {type}. Mostrar contenido&quot;
+  hidden=&quot;&quot;
 &gt;</mark>
-  &lt;img src="https://picsum.photos/600/400?random=5"
-    alt="Fotografía de ejemplo" style="display: block; max-width: 100%"&gt;
+  &lt;img
+    src=&quot;https://picsum.photos/600/400?random=5&quot;
+    alt=&quot;Fotografía de ejemplo&quot;
+    style=&quot;display: block; max-width: 100%&quot;
+  /&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -785,7 +791,7 @@
 								<content-warning
 									type="violencia gore"
 									reveal-label="Advertencia: {type}. Mostrar contenido"
-									hidden
+									hidden=""
 								>
 									<img
 										src="https://picsum.photos/600/400?random=5"
@@ -796,14 +802,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="french-translation">
+				</section>
+				<section class="demo-section" id="french-translation">
 					<h3>French Translation</h3>
 					<p>
 						The warning inherits French from its containing element.
 						Style the complete label while the button keeps an
 						opaque background.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -814,28 +821,31 @@
 								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
 									aria-label="Traduction française, code 13"
 									lang="fr"
 									data-language="html"
-									tabindex="0"
 								><code>&lt;style&gt;
-  .french-warning::part(button) {
-    background: #111;
-    color: #fff;
-  }
-  .french-warning::part(label) {
-    font-weight: bold;
-    color: #ffeb3b;
-  }
+<mark>.french-warning::part(button) {
+  background: #111;
+  color: #fff;
+}
+.french-warning::part(label) {
+  font-weight: bold;
+  color: #ffeb3b;
+}</mark>
 &lt;/style&gt;
 
 <mark>&lt;content-warning
-  type="contenu sensible"
-  reveal-label="Afficher le contenu : {type}"
-  class="french-warning"
-  hidden
+  type=&quot;contenu sensible&quot;
+  reveal-label=&quot;Afficher le contenu : {type}&quot;
+  class=&quot;french-warning&quot;
+  hidden=&quot;&quot;
 &gt;</mark>
-  &lt;p&gt;Ce contenu pourrait être considéré comme sensible par certains utilisateurs. Veuillez faire preuve de discrétion.&lt;/p&gt;
+  &lt;p&gt;
+    Ce contenu pourrait être considéré comme sensible par certains
+    utilisateurs. Veuillez faire preuve de discrétion.
+  &lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -844,21 +854,11 @@
 								data-demo-label="Exemple interactif"
 								lang="fr"
 							>
-								<style>
-									.french-warning::part(button) {
-										background: #111;
-										color: #fff;
-									}
-									.french-warning::part(label) {
-										font-weight: bold;
-										color: #ffeb3b;
-									}
-								</style>
 								<content-warning
 									type="contenu sensible"
 									reveal-label="Afficher le contenu : {type}"
 									class="french-warning"
-									hidden
+									hidden=""
 								>
 									<p>
 										Ce contenu pourrait être considéré comme
@@ -869,13 +869,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="no-suffix">
+				</section>
+				<section class="demo-section" id="no-suffix">
 					<h3>A Shorter Label</h3>
 					<p>
 						Leave extra instructions out of your template when a
 						short label says enough.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -886,13 +887,10 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="A Shorter Label code"
 									tabindex="0"
-								><code><mark>&lt;content-warning
-  type="graphic content"
-  reveal-label="Reveal {type}"
-  hidden
-&gt;</mark>
+									aria-label="A Shorter Label code"
+									data-language="html"
+								><code><mark>&lt;content-warning type=&quot;graphic content&quot; reveal-label=&quot;Reveal {type}&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;This warning uses a short reveal label.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
 							</micro-lighter>
@@ -901,7 +899,7 @@
 								<content-warning
 									type="graphic content"
 									reveal-label="Reveal {type}"
-									hidden
+									hidden=""
 								>
 									<p>
 										This warning uses a short reveal label.
@@ -910,89 +908,79 @@
 							</div>
 						</tabbed-interface>
 					</div>
-					<div class="demo-section" id="shared-labels">
-						<h3>Shared Labels</h3>
-						<p>
-							An inline JSON script supplies defaults for every
-							warning on this page. The first example below uses
-							that wording; the second overrides it with its own
-							<code>reveal-label</code>. Replace the shared text
-							with your application’s vocabulary or translation.
-							Editing the JSON later requires
-							<code>refresh()</code> on each initialized warning;
-							it doesn’t reset revealed content.
-						</p>
-						<div class="code-demo-pair">
-							<tabbed-interface
-								data-demo-tabs
-								presentation="linear"
-							>
-								<h4 data-demo-tab="code" hidden>Code</h4>
-								<micro-lighter
-									class="code-panel"
-									language="html"
-									controls="copy"
-									data-label="HTML"
-								>
-									<pre
-										aria-label="Shared Labels code"
-										tabindex="0"
-									><code><mark>&lt;script type="application/json" data-content-warning-config&gt;
-  {
-    "reveal-label": "Content Warning: {type} Click to reveal",
-    "type-label": "content"
-  }
-&lt;/script&gt;</mark>
+				</section>
+				<section class="demo-section" id="shared-labels">
+					<h3>Shared Labels</h3>
+					<p>
+						An inline JSON script supplies defaults for every
+						warning on this page. The first example below uses that
+						wording; the second overrides it with its own
+						<code>reveal-label</code>. Replace the shared text with
+						your application’s vocabulary or translation. Editing
+						the JSON later requires <code>refresh()</code> on each
+						initialized warning; it doesn’t reset revealed content.
+					</p>
 
-<mark>&lt;content-warning type="plot details" hidden&gt;</mark>
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									tabindex="0"
+									aria-label="Shared Labels code"
+									data-language="html"
+								><code><mark>&lt;script type=&quot;application/json&quot; data-content-warning-config=&quot;&quot;&gt;</mark>
+<mark>  {</mark>
+<mark>    &quot;reveal-label&quot;: &quot;Content Warning: {type} Click to reveal&quot;,</mark>
+<mark>    &quot;type-label&quot;: &quot;content&quot;</mark>
+<mark>  }</mark>
+<mark>&lt;/script&gt;</mark>
+<mark>&lt;content-warning type=&quot;plot details&quot; hidden=&quot;&quot;&gt;</mark>
   &lt;p&gt;The final scene introduces another narrator.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark>
-
 <mark>&lt;content-warning
-  type="spoilers"
-  reveal-label="Read the ending: {type}"
-  hidden&gt;</mark>
+  type=&quot;spoilers&quot;
+  reveal-label=&quot;Read the ending: {type}&quot;
+  hidden=&quot;&quot;
+&gt;</mark>
   &lt;p&gt;The narrator returns home.&lt;/p&gt;
 <mark>&lt;/content-warning&gt;</mark></code></pre>
-								</micro-lighter>
-								<h4 data-demo-tab="live" hidden>
-									Live example
-								</h4>
-								<div
-									class="demo"
-									data-demo-label="Live example"
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<script
+									type="application/json"
+									data-content-warning-config=""
 								>
-									<script
-										type="application/json"
-										data-content-warning-config
-									>
-										{
-											"reveal-label": "Content Warning: {type} Click to reveal",
-											"type-label": "content"
-										}
-									</script>
-									<content-warning type="plot details" hidden>
-										<p>
-											The final scene introduces another
-											narrator.
-										</p>
-									</content-warning>
-									<content-warning
-										type="spoilers"
-										reveal-label="Read the ending: {type}"
-										hidden
-									>
-										<p>The narrator returns home.</p>
-									</content-warning>
-								</div>
-							</tabbed-interface>
-						</div>
+									{
+										"reveal-label": "Content Warning: {type} Click to reveal",
+										"type-label": "content"
+									}
+								</script>
+								<content-warning type="plot details" hidden="">
+									<p>
+										The final scene introduces another
+										narrator.
+									</p>
+								</content-warning>
+								<content-warning
+									type="spoilers"
+									reveal-label="Read the ending: {type}"
+									hidden=""
+								>
+									<p>The narrator returns home.</p>
+								</content-warning>
+							</div>
+						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- API Reference -->
-			<section class="api-reference">
+			<section id="api-reference">
 				<h2>API Reference</h2>
 				<p>
 					For complete documentation of attributes, events, CSS custom
@@ -1017,6 +1005,7 @@
 		</footer>
 
 		<script src="../define.js" type="module"></script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>
