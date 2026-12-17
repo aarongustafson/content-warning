@@ -202,7 +202,7 @@
 					"marked": "<mark>&lt;content-warning type=&quot;test&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Content covered by the overlay.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>\n<mark>&lt;content-warning type=&quot;test&quot; blur=&quot;&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Visually blurred content.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
 				}
 			],
-			"html": "<div class=\"demo-comparison\">\n\t<div>\n\t\t<h4 style=\"margin-top: 0\">Default (Overlay)</h4>\n\t\t<content-warning type=\"test\" hidden=\"\">\n\t\t\t<p>Content covered by the overlay.</p>\n\t\t</content-warning>\n\t</div>\n\t<div>\n\t\t<h4 style=\"margin-top: 0\">Blur Mode</h4>\n\t\t<content-warning type=\"test\" blur=\"\" hidden=\"\">\n\t\t\t<p>Visually blurred content.</p>\n\t\t</content-warning>\n\t</div>\n</div>\n",
+			"html": "<div class=\"demo-comparison\">\n\t<div id=\"hiding-comparison-overlay\">\n\t\t<h4 style=\"margin-top: 0\">Default (Overlay)</h4>\n\t\t<content-warning type=\"test\" hidden=\"\">\n\t\t\t<p>Content covered by the overlay.</p>\n\t\t</content-warning>\n\t</div>\n\t<div id=\"hiding-comparison-blur\">\n\t\t<h4 style=\"margin-top: 0\">Blur Mode</h4>\n\t\t<content-warning type=\"test\" blur=\"\" hidden=\"\">\n\t\t\t<p>Visually blurred content.</p>\n\t\t</content-warning>\n\t</div>\n</div>\n",
 			"styles": "",
 			"behavior": null,
 			"behaviorPath": null

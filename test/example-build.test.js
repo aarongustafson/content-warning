@@ -66,6 +66,15 @@ it('rebuilds the committed demos and preserves translated container language and
 			'lang=',
 		);
 	}
+	const alternatives = template.content.querySelectorAll(
+		'#hiding-comparison .demo-comparison > div',
+	);
+	expect(alternatives).toHaveLength(2);
+	for (const block of alternatives) {
+		expect(block.id).toMatch(/^hiding-comparison-[a-z][a-z-]+$/);
+		expect(block.querySelector('h4')).not.toBeNull();
+		expect(block.querySelector('content-warning')).not.toBeNull();
+	}
 	for (const file of ['demo/esm.html', 'demo/unpkg.html']) {
 		template.innerHTML = outputs.get(file);
 		expect(template.content.querySelector('#block-warning')).not.toBeNull();
