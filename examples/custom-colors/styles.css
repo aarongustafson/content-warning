@@ -1,0 +1,10 @@
+.custom-warning::part(overlay) {
+	background: rgba(139, 0, 0, 0.95);
+}
+.custom-warning::part(button) {
+	color: #fff;
+	border: 3px solid #ff6b6b;
+	padding: 2rem;
+	background: #260000;
+	border-radius: 0.5rem;
+}

@@ -1,0 +1,17 @@
+{
+	"id": "esm-block-warning",
+	"title": "Block Content Warning",
+	"description": "block-warning-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Block Content Warning code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "block-warning.html" },
+	"sources": [
+		{ "file": "registration.html", "language": "html" },
+		{ "file": "block-warning.html", "language": "html" }
+	],
+	"storybook": false
+}

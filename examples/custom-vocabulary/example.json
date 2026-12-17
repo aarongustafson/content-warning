@@ -1,0 +1,10 @@
+{
+	"id": "custom-vocabulary",
+	"title": "Use Your Application’s Vocabulary",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Custom vocabulary code", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

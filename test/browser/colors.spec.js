@@ -23,6 +23,8 @@ const paths = [
 	'demo/esm.html',
 	'demo/unpkg.html',
 	'demo/code-examples.js',
+	'demo/example-behaviors.js',
+	'examples/tracking-reveals/behavior.js',
 ];
 const files = new Map(
 	await Promise.all(

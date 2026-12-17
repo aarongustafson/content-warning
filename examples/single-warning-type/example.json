@@ -1,0 +1,10 @@
+{
+	"id": "single-warning-type",
+	"title": "Single Warning Type",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Single Warning Type code 1", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

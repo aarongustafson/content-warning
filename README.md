@@ -21,6 +21,10 @@ Additional demos:
 - [ESM CDN Demo](https://aarongustafson.github.io/content-warning/demo/esm.html) ([Source](./demo/esm.html))
 - [Unpkg CDN Demo](https://aarongustafson.github.io/content-warning/demo/unpkg.html) ([Source](./demo/unpkg.html))
 
+Edit the [authored examples](./examples/README.md), then run
+`npm run examples:build` to update these pages and the shared example catalog.
+The demo pages, example stylesheet, and behavior entry point are generated.
+
 ## Installation
 
 ```bash

@@ -1,0 +1,540 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/content-warning",
+	"component": {
+		"package": "@aarongustafson/content-warning",
+		"tagName": "content-warning",
+		"registrationExport": "./define.js",
+		"version": "1.3.1"
+	},
+	"styles": ".demo-comparison {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));\n\tgap: 1rem;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"content-warning.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "single-warning-type",
+			"title": "Single Warning Type",
+			"description": "<p>\n\tWrap the content and set <code>type</code> to name the warning. Tab to its\n\tbutton, then press Enter or Space to reveal it. Without JavaScript, authored\n\t<code>hidden</code> keeps this content hidden.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Single Warning Type code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"violence\" hidden=\"\">\n  <p>This content contains graphic violence.</p>\n  <p>The scene describes a battle and its aftermath.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;violence&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This content contains graphic violence.&lt;/p&gt;\n  &lt;p&gt;The scene describes a battle and its aftermath.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"violence\" hidden=\"\">\n\t<p>This content contains graphic violence.</p>\n\t<p>The scene describes a battle and its aftermath.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "multiple-warning-types",
+			"title": "Multiple Warning Types",
+			"description": "<p>Use space-separated types for multiple warning categories.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Multiple Warning Types code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"violence spoilers nsfw\" hidden=\"\">\n  <p>Contains violence, spoilers, and mature content.</p>\n  <p>\n    The protagonist dies in the final battle, sacrificing themselves to save\n    their friends.\n  </p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;violence spoilers nsfw&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Contains violence, spoilers, and mature content.&lt;/p&gt;\n  &lt;p&gt;\n    The protagonist dies in the final battle, sacrificing themselves to save\n    their friends.\n  &lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"violence spoilers nsfw\" hidden=\"\">\n\t<p>Contains violence, spoilers, and mature content.</p>\n\t<p>\n\t\tThe protagonist dies in the final battle, sacrificing themselves to save\n\t\ttheir friends.\n\t</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "inline-usage",
+			"title": "Inline Usage",
+			"description": "<p>\n\tAdd <code>inline</code> to place the button within a sentence. This example\n\tomits <code>hidden</code>, so “episode 5” remains visible without\n\tJavaScript. Add <code>hidden</code> if that fallback would expose content\n\tyou need to conceal.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Inline Usage code 3", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<p>\n  The character dies in\n  <content-warning type=\"spoilers\" inline=\"\">episode 5</content-warning>.\n</p>",
+					"marked": "&lt;p&gt;\n  The character dies in\n  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>episode 5<mark>&lt;/content-warning&gt;</mark>.\n&lt;/p&gt;"
+				}
+			],
+			"html": "<p>\n\tThe character dies in\n\t<content-warning type=\"spoilers\" inline=\"\">episode 5</content-warning>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "multiple-inline-warnings",
+			"title": "Multiple Inline Warnings",
+			"description": "<p>You can have multiple inline warnings in one sentence.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Multiple Inline Warnings code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<p>\n  <content-warning type=\"spoilers\" inline=\"\">Jon</content-warning>\n  meets\n  <content-warning type=\"spoilers\" inline=\"\">Daenerys</content-warning>\n  in season 7.\n</p>",
+					"marked": "&lt;p&gt;\n  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>Jon<mark>&lt;/content-warning&gt;</mark>\n  meets\n  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot;&gt;</mark>Daenerys<mark>&lt;/content-warning&gt;</mark>\n  in season 7.\n&lt;/p&gt;"
+				}
+			],
+			"html": "<p>\n\t<content-warning type=\"spoilers\" inline=\"\">Jon</content-warning>\n\tmeets\n\t<content-warning type=\"spoilers\" inline=\"\">Daenerys</content-warning>\n\tin season 7.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "default-hiding",
+			"title": "Default Mode (Dark Overlay)",
+			"description": "<p>\n\tAfter render, the component applies\n\t<code>hidden</code> and <code>inert</code> to its content wrapper.\n\t<code>inert</code> prevents interaction and excludes the content from the\n\taccessibility tree. Block content keeps its layout beneath a dark,\n\ttranslucent overlay because the wrapper’s CSS overrides native hidden\n\tdisplay. Authored <code>hidden</code> hides the whole element before\n\tupgrade; Reader Mode behavior still varies across tools.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Default Mode (Dark Overlay) code 5",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"sensitive content\" hidden=\"\">\n  <p>The overlay covers this content until you reveal it.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;sensitive content&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;The overlay covers this content until you reveal it.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"sensitive content\" hidden=\"\">\n\t<p>The overlay covers this content until you reveal it.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "blur-mode",
+			"title": "Blur Mode (Visual Only)",
+			"description": "<p>\n\tContent is visually obscured with CSS blur but remains in the DOM. The\n\twrapper uses\n\t<code>aria-hidden=\"true\"</code> to exclude it from the accessibility tree,\n\tnot <code>inert</code>. Avoid focusable descendants in blur examples. Bare\n\ttext nodes aren’t blurred; inline warnings hide their wrapper instead.\n\t<strong>Not guaranteed to be hidden from Reader Mode.</strong>\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Blur Mode (Visual Only; Not Guaranteed Hidden from Reader Mode) code 6",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"spoilers\" blur=\"\" hidden=\"\">\n  <p>This content is blurred visually and may be extracted by Reader Mode.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This content is blurred visually and may be extracted by Reader Mode.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"spoilers\" blur=\"\" hidden=\"\">\n\t<p>This content is blurred visually and may be extracted by Reader Mode.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "custom-blur-amount",
+			"title": "Custom Blur Amount",
+			"description": "<p>\n\tAdjust the blur intensity using the\n\t<code>--content-warning-blur-amount</code> CSS custom property.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom Blur Amount code 7",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".light-blur {\n  --content-warning-blur-amount: 5px;\n}\n.heavy-blur {\n  --content-warning-blur-amount: 20px;\n}",
+					"marked": "<mark>.light-blur {\n  --content-warning-blur-amount: 5px;\n}\n.heavy-blur {\n  --content-warning-blur-amount: 20px;\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"spoilers\" blur=\"\" class=\"light-blur\" hidden=\"\">\n  <p>Lightly blurred content (5px blur)</p>\n  <p>Text is more readable through the blur.</p>\n</content-warning>\n<br /><br />\n<content-warning type=\"spoilers\" blur=\"\" class=\"heavy-blur\" hidden=\"\">\n  <p>Heavily blurred content (20px blur)</p>\n  <p>Text is much harder to read through the blur.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; class=&quot;light-blur&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Lightly blurred content (5px blur)&lt;/p&gt;\n  &lt;p&gt;Text is more readable through the blur.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>\n&lt;br /&gt;&lt;br /&gt;\n<mark>&lt;content-warning type=&quot;spoilers&quot; blur=&quot;&quot; class=&quot;heavy-blur&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Heavily blurred content (20px blur)&lt;/p&gt;\n  &lt;p&gt;Text is much harder to read through the blur.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"spoilers\" blur=\"\" class=\"light-blur\" hidden=\"\">\n\t<p>Lightly blurred content (5px blur)</p>\n\t<p>Text is more readable through the blur.</p>\n</content-warning>\n<br /><br />\n<content-warning type=\"spoilers\" blur=\"\" class=\"heavy-blur\" hidden=\"\">\n\t<p>Heavily blurred content (20px blur)</p>\n\t<p>Text is much harder to read through the blur.</p>\n</content-warning>\n",
+			"styles": ".light-blur {\n\t--content-warning-blur-amount: 5px;\n}\n.heavy-blur {\n\t--content-warning-blur-amount: 20px;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "hiding-comparison",
+			"title": "Comparison",
+			"description": "<p>\n\tCompare the dark overlay with visual blur. Both block warnings keep the\n\tparagraphs’ layout before reveal; blur lets their shapes show around the\n\tbutton.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Comparison code 8", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"test\" hidden=\"\">\n  <p>Content covered by the overlay.</p>\n</content-warning>\n<content-warning type=\"test\" blur=\"\" hidden=\"\">\n  <p>Visually blurred content.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;test&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Content covered by the overlay.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>\n<mark>&lt;content-warning type=&quot;test&quot; blur=&quot;&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;Visually blurred content.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"demo-comparison\">\n\t<div>\n\t\t<h4 style=\"margin-top: 0\">Default (Overlay)</h4>\n\t\t<content-warning type=\"test\" hidden=\"\">\n\t\t\t<p>Content covered by the overlay.</p>\n\t\t</content-warning>\n\t</div>\n\t<div>\n\t\t<h4 style=\"margin-top: 0\">Blur Mode</h4>\n\t\t<content-warning type=\"test\" blur=\"\" hidden=\"\">\n\t\t\t<p>Visually blurred content.</p>\n\t\t</content-warning>\n\t</div>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "custom-colors",
+			"title": "Custom Colors",
+			"description": "<p>\n\tSet both button colors to keep the label on an opaque backplate. The overlay\n\tcan have a separate background; keep the focus outline visible.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom Colors code 9",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".custom-warning::part(overlay) {\n  background: rgba(139, 0, 0, 0.95);\n}\n.custom-warning::part(button) {\n  color: #fff;\n  border: 3px solid #ff6b6b;\n  padding: 2rem;\n  background: #260000;\n  border-radius: 0.5rem;\n}",
+					"marked": "<mark>.custom-warning::part(overlay) {\n  background: rgba(139, 0, 0, 0.95);\n}\n.custom-warning::part(button) {\n  color: #fff;\n  border: 3px solid #ff6b6b;\n  padding: 2rem;\n  background: #260000;\n  border-radius: 0.5rem;\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"horror\" class=\"custom-warning\" hidden=\"\">\n  <p>This is scary content with custom styling!</p>\n  <p>The dark red background and red border make it stand out.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;horror&quot; class=&quot;custom-warning&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This is scary content with custom styling!&lt;/p&gt;\n  &lt;p&gt;The dark red background and red border make it stand out.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"horror\" class=\"custom-warning\" hidden=\"\">\n\t<p>This is scary content with custom styling!</p>\n\t<p>The dark red background and red border make it stand out.</p>\n</content-warning>\n",
+			"styles": ".custom-warning::part(overlay) {\n\tbackground: rgba(139, 0, 0, 0.95);\n}\n.custom-warning::part(button) {\n\tcolor: #fff;\n\tborder: 3px solid #ff6b6b;\n\tpadding: 2rem;\n\tbackground: #260000;\n\tborder-radius: 0.5rem;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "styled-button-text",
+			"title": "Styled Button Text",
+			"description": "<p>Style the button text and appearance.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Styled Button Text code 10",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".styled-parts::part(button) {\n  text-transform: uppercase;\n  letter-spacing: 0.15em;\n  font-weight: 900;\n  background: #333;\n  color: #fff;\n  border-radius: 0.5rem;\n}",
+					"marked": "<mark>.styled-parts::part(button) {\n  text-transform: uppercase;\n  letter-spacing: 0.15em;\n  font-weight: 900;\n  background: #333;\n  color: #fff;\n  border-radius: 0.5rem;\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"mature\" class=\"styled-parts\" hidden=\"\">\n  <p>This content is for mature audiences.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;mature&quot; class=&quot;styled-parts&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This content is for mature audiences.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"mature\" class=\"styled-parts\" hidden=\"\">\n\t<p>This content is for mature audiences.</p>\n</content-warning>\n",
+			"styles": ".styled-parts::part(button) {\n\ttext-transform: uppercase;\n\tletter-spacing: 0.15em;\n\tfont-weight: 900;\n\tbackground: #333;\n\tcolor: #fff;\n\tborder-radius: 0.5rem;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "tracking-reveals",
+			"title": "Tracking Reveals",
+			"description": "<p>\n\tActivate the warning to update the status below it. The event fires once per\n\treveal and supplies the authored\n\t<code>type</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Tracking Reveals code 11",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"spoilers\" id=\"tracked\" hidden=\"\">\n  <p>This is the secret content that was revealed!</p>\n</content-warning>\n<p\n  id=\"status\"\n  data-hidden-message=\"Status: Hidden\"\n  data-revealed-message=\"Status: Revealed ({type})\"\n>\n  Status: Hidden\n</p>",
+					"marked": "<mark>&lt;content-warning type=&quot;spoilers&quot; id=&quot;tracked&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This is the secret content that was revealed!&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>\n&lt;p\n  id=&quot;status&quot;\n  data-hidden-message=&quot;Status: Hidden&quot;\n  data-revealed-message=&quot;Status: Revealed ({type})&quot;\n&gt;\n  Status: Hidden\n&lt;/p&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const warning = root.querySelector('#tracked');\n  const status = root.querySelector('#status');\n  const update = (revealed, type) => {\n    status.textContent = revealed\n      ? status.dataset.revealedMessage.replaceAll('{type}', type)\n      : status.dataset.hiddenMessage;\n  };\n  update(warning.revealed, warning.getAttribute('type') || '');\n  const onReveal = (event) => update(true, event.detail.type);\n  warning.addEventListener('content-warning:revealed', onReveal);\n  return () =>\n    warning.removeEventListener('content-warning:revealed', onReveal);\n}",
+					"marked": "<mark>export function mount(root) {\n  const warning = root.querySelector('#tracked');\n  const status = root.querySelector('#status');\n  const update = (revealed, type) =&gt; {\n    status.textContent = revealed\n      ? status.dataset.revealedMessage.replaceAll('{type}', type)\n      : status.dataset.hiddenMessage;\n  };\n  update(warning.revealed, warning.getAttribute('type') || '');\n  const onReveal = (event) =&gt; update(true, event.detail.type);\n  warning.addEventListener('content-warning:revealed', onReveal);\n  return () =&gt;\n    warning.removeEventListener('content-warning:revealed', onReveal);\n}</mark>"
+				}
+			],
+			"html": "<content-warning type=\"spoilers\" id=\"tracked\" hidden=\"\">\n\t<p>This is the secret content that was revealed!</p>\n</content-warning>\n<p\n\tid=\"status\"\n\tdata-hidden-message=\"Status: Hidden\"\n\tdata-revealed-message=\"Status: Revealed ({type})\"\n>\n\tStatus: Hidden\n</p>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst warning = root.querySelector('#tracked');\n\tconst status = root.querySelector('#status');\n\tconst update = (revealed, type) => {\n\t\tstatus.textContent = revealed\n\t\t\t? status.dataset.revealedMessage.replaceAll('{type}', type)\n\t\t\t: status.dataset.hiddenMessage;\n\t};\n\tupdate(warning.revealed, warning.getAttribute('type') || '');\n\tconst onReveal = (event) => update(true, event.detail.type);\n\twarning.addEventListener('content-warning:revealed', onReveal);\n\treturn () =>\n\t\twarning.removeEventListener('content-warning:revealed', onReveal);\n}\n",
+			"behaviorPath": "../examples/tracking-reveals/behavior.js"
+		},
+		{
+			"id": "custom-vocabulary",
+			"title": "Use Your Application’s Vocabulary",
+			"description": "<p>\n\tWrite the whole phrase to fit a review workflow, including its punctuation.\n\tThis changes the label, not the reveal behavior.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom vocabulary code",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning\n  type=\"plot details\"\n  reveal-label=\"Review note: {type}. Show details\"\n  hidden=\"\"\n>\n  <p>The review discusses the ending.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning\n  type=&quot;plot details&quot;\n  reveal-label=&quot;Review note: {type}. Show details&quot;\n  hidden=&quot;&quot;\n&gt;</mark>\n  &lt;p&gt;The review discusses the ending.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning\n\ttype=\"plot details\"\n\treveal-label=\"Review note: {type}. Show details\"\n\thidden=\"\"\n>\n\t<p>The review discusses the ending.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "spanish-translation",
+			"title": "Spanish Translation",
+			"description": "<p>\n\tThe warning and image alternative inherit Spanish from their containing\n\telement. This photo is a placeholder, not a graphic image.\n</p>\n",
+			"lang": "es",
+			"dir": "ltr",
+			"labels": {
+				"code": "Traducción al español, código 12",
+				"live": "Ejemplo en vivo"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning\n  type=\"violencia gore\"\n  reveal-label=\"Advertencia: {type}. Mostrar contenido\"\n  hidden=\"\"\n>\n  <img\n    src=\"https://picsum.photos/600/400?random=5\"\n    alt=\"Fotografía de ejemplo\"\n    style=\"display: block; max-width: 100%\"\n  />\n</content-warning>",
+					"marked": "<mark>&lt;content-warning\n  type=&quot;violencia gore&quot;\n  reveal-label=&quot;Advertencia: {type}. Mostrar contenido&quot;\n  hidden=&quot;&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;https://picsum.photos/600/400?random=5&quot;\n    alt=&quot;Fotografía de ejemplo&quot;\n    style=&quot;display: block; max-width: 100%&quot;\n  /&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning\n\ttype=\"violencia gore\"\n\treveal-label=\"Advertencia: {type}. Mostrar contenido\"\n\thidden=\"\"\n>\n\t<img\n\t\tsrc=\"https://picsum.photos/600/400?random=5\"\n\t\talt=\"Fotografía de ejemplo\"\n\t\tstyle=\"display: block; max-width: 100%\"\n\t/>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "french-translation",
+			"title": "French Translation",
+			"description": "<p>\n\tThe warning inherits French from its containing element. Style the complete\n\tlabel while the button keeps an opaque background.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Traduction française, code 13",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": ".french-warning::part(button) {\n  background: #111;\n  color: #fff;\n}\n.french-warning::part(label) {\n  font-weight: bold;\n  color: #ffeb3b;\n}",
+					"marked": "<mark>.french-warning::part(button) {\n  background: #111;\n  color: #fff;\n}\n.french-warning::part(label) {\n  font-weight: bold;\n  color: #ffeb3b;\n}</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning\n  type=\"contenu sensible\"\n  reveal-label=\"Afficher le contenu : {type}\"\n  class=\"french-warning\"\n  hidden=\"\"\n>\n  <p>\n    Ce contenu pourrait être considéré comme sensible par certains\n    utilisateurs. Veuillez faire preuve de discrétion.\n  </p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning\n  type=&quot;contenu sensible&quot;\n  reveal-label=&quot;Afficher le contenu : {type}&quot;\n  class=&quot;french-warning&quot;\n  hidden=&quot;&quot;\n&gt;</mark>\n  &lt;p&gt;\n    Ce contenu pourrait être considéré comme sensible par certains\n    utilisateurs. Veuillez faire preuve de discrétion.\n  &lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning\n\ttype=\"contenu sensible\"\n\treveal-label=\"Afficher le contenu : {type}\"\n\tclass=\"french-warning\"\n\thidden=\"\"\n>\n\t<p>\n\t\tCe contenu pourrait être considéré comme sensible par certains\n\t\tutilisateurs. Veuillez faire preuve de discrétion.\n\t</p>\n</content-warning>\n",
+			"styles": ".french-warning::part(button) {\n\tbackground: #111;\n\tcolor: #fff;\n}\n.french-warning::part(label) {\n\tfont-weight: bold;\n\tcolor: #ffeb3b;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "no-suffix",
+			"title": "A Shorter Label",
+			"description": "<p>\n\tLeave extra instructions out of your template when a short label says\n\tenough.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "A Shorter Label code",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<content-warning type=\"graphic content\" reveal-label=\"Reveal {type}\" hidden=\"\">\n  <p>This warning uses a short reveal label.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;graphic content&quot; reveal-label=&quot;Reveal {type}&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This warning uses a short reveal label.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"html": "<content-warning type=\"graphic content\" reveal-label=\"Reveal {type}\" hidden=\"\">\n\t<p>This warning uses a short reveal label.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "shared-labels",
+			"title": "Shared Labels",
+			"description": "<p>\n\tAn inline JSON script supplies defaults for every warning on this page. The\n\tfirst example below uses that wording; the second overrides it with its own\n\t<code>reveal-label</code>. Replace the shared text with your application’s\n\tvocabulary or translation. Editing the JSON later requires\n\t<code>refresh()</code> on each initialized warning; it doesn’t reset\n\trevealed content.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Shared Labels code", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<script type=\"application/json\" data-content-warning-config=\"\">\n  {\n    \"reveal-label\": \"Content Warning: {type} Click to reveal\",\n    \"type-label\": \"content\"\n  }\n</script>\n<content-warning type=\"plot details\" hidden=\"\">\n  <p>The final scene introduces another narrator.</p>\n</content-warning>\n<content-warning\n  type=\"spoilers\"\n  reveal-label=\"Read the ending: {type}\"\n  hidden=\"\"\n>\n  <p>The narrator returns home.</p>\n</content-warning>",
+					"marked": "<mark>&lt;script type=&quot;application/json&quot; data-content-warning-config=&quot;&quot;&gt;</mark>\n<mark>  {</mark>\n<mark>    &quot;reveal-label&quot;: &quot;Content Warning: {type} Click to reveal&quot;,</mark>\n<mark>    &quot;type-label&quot;: &quot;content&quot;</mark>\n<mark>  }</mark>\n<mark>&lt;/script&gt;</mark>\n<mark>&lt;content-warning type=&quot;plot details&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;The final scene introduces another narrator.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>\n<mark>&lt;content-warning\n  type=&quot;spoilers&quot;\n  reveal-label=&quot;Read the ending: {type}&quot;\n  hidden=&quot;&quot;\n&gt;</mark>\n  &lt;p&gt;The narrator returns home.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<script type=\"application/json\" data-content-warning-config=\"\">\n\t{\n\t\t\"reveal-label\": \"Content Warning: {type} Click to reveal\",\n\t\t\"type-label\": \"content\"\n\t}\n</script>\n<content-warning type=\"plot details\" hidden=\"\">\n\t<p>The final scene introduces another narrator.</p>\n</content-warning>\n<content-warning\n\ttype=\"spoilers\"\n\treveal-label=\"Read the ending: {type}\"\n\thidden=\"\"\n>\n\t<p>The narrator returns home.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-block-warning",
+			"title": "Block Content Warning",
+			"description": "<p id=\"block-warning\">\n\tSet <code>type</code> to describe the content before someone reveals it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Block Content Warning code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "block-warning.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.1/content-warning.js?bundle&target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.1/content-warning.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "block-warning.html",
+					"language": "html",
+					"code": "<content-warning type=\"violence spoilers\" hidden=\"\">\n  <p>This content contains graphic violence and spoilers.</p>\n  <p>The scene describes a battle and its aftermath.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;violence spoilers&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This content contains graphic violence and spoilers.&lt;/p&gt;\n  &lt;p&gt;The scene describes a battle and its aftermath.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<content-warning type=\"violence spoilers\" hidden=\"\">\n\t<p>This content contains graphic violence and spoilers.</p>\n\t<p>The scene describes a battle and its aftermath.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-inline-warning",
+			"title": "Inline Content Warning",
+			"description": "<p id=\"inline-warning\">\n\tAdd <code>inline</code> to place a warning within a sentence.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Inline Content Warning code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "inline-warning.html" },
+			"sources": [
+				{
+					"file": "inline-warning.html",
+					"language": "html",
+					"code": "<p>\n  The character dies in\n  <content-warning type=\"spoilers\" inline=\"\" hidden=\"\"\n    >episode 5</content-warning\n  >.\n</p>",
+					"marked": "&lt;p&gt;\n  The character dies in\n  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot; hidden=&quot;&quot;\n    &gt;</mark>episode 5<mark>&lt;/content-warning\n  &gt;</mark>.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<p>\n\tThe character dies in\n\t<content-warning type=\"spoilers\" inline=\"\" hidden=\"\"\n\t\t>episode 5</content-warning\n\t>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-block-warning",
+			"title": "Block Content Warning",
+			"description": "<p id=\"block-warning\">\n\tSet <code>type</code> to describe the content before someone reveals it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Block Content Warning code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "block-warning.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineComponentName } from 'https://unpkg.com/@aarongustafson/content-warning@latest/define.js?module';\n\n  defineComponentName();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineComponentName } from 'https://unpkg.com/@aarongustafson/content-warning@latest/define.js?module';\n\n  defineComponentName();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "block-warning.html",
+					"language": "html",
+					"code": "<content-warning type=\"violence spoilers\" hidden=\"\">\n  <p>This content contains graphic violence and spoilers.</p>\n  <p>The scene describes a battle and its aftermath.</p>\n</content-warning>",
+					"marked": "<mark>&lt;content-warning type=&quot;violence spoilers&quot; hidden=&quot;&quot;&gt;</mark>\n  &lt;p&gt;This content contains graphic violence and spoilers.&lt;/p&gt;\n  &lt;p&gt;The scene describes a battle and its aftermath.&lt;/p&gt;\n<mark>&lt;/content-warning&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<content-warning type=\"violence spoilers\" hidden=\"\">\n\t<p>This content contains graphic violence and spoilers.</p>\n\t<p>The scene describes a battle and its aftermath.</p>\n</content-warning>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-inline-warning",
+			"title": "Inline Content Warning",
+			"description": "<p id=\"inline-warning\">\n\tAdd <code>inline</code> to place a warning within a sentence.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Inline Content Warning code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "inline-warning.html" },
+			"sources": [
+				{
+					"file": "inline-warning.html",
+					"language": "html",
+					"code": "<p>\n  The character dies in\n  <content-warning type=\"spoilers\" inline=\"\" hidden=\"\"\n    >episode 5</content-warning\n  >.\n</p>",
+					"marked": "&lt;p&gt;\n  The character dies in\n  <mark>&lt;content-warning type=&quot;spoilers&quot; inline=&quot;&quot; hidden=&quot;&quot;\n    &gt;</mark>episode 5<mark>&lt;/content-warning\n  &gt;</mark>.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<p>\n\tThe character dies in\n\t<content-warning type=\"spoilers\" inline=\"\" hidden=\"\"\n\t\t>episode 5</content-warning\n\t>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

@@ -1,0 +1,6 @@
+.light-blur {
+	--content-warning-blur-amount: 5px;
+}
+.heavy-blur {
+	--content-warning-blur-amount: 20px;
+}

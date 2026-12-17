@@ -1,0 +1,13 @@
+{
+	"id": "shared-labels",
+	"title": "Shared Labels",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Shared Labels code", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{ "file": "example.html", "language": "html", "highlight": ["L1-L6"] }
+	],
+	"storybook": false
+}

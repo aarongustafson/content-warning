@@ -1,0 +1,111 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/content-warning",
+	"component": {
+		"package": "@aarongustafson/content-warning",
+		"tagName": "content-warning",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"content-warning.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<content-warning> Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"registration": "register-local.html",
+			"sections": [
+				{
+					"id": "block-warnings",
+					"title": "Block Content Warning",
+					"description": "block-warnings.html",
+					"examples": [
+						"single-warning-type/example.json",
+						"multiple-warning-types/example.json"
+					]
+				},
+				{
+					"id": "inline-warnings",
+					"title": "Inline Content Warning",
+					"description": "inline-warnings.html",
+					"examples": [
+						"inline-usage/example.json",
+						"multiple-inline-warnings/example.json"
+					]
+				},
+				{
+					"id": "hiding-modes",
+					"title": "Content Hiding Modes",
+					"description": "hiding-modes.html",
+					"examples": [
+						"default-hiding/example.json",
+						"blur-mode/example.json",
+						"custom-blur-amount/example.json",
+						"hiding-comparison/example.json"
+					]
+				},
+				{
+					"id": "custom-styling",
+					"title": "Custom Styling",
+					"description": "custom-styling.html",
+					"examples": [
+						"custom-colors/example.json",
+						"styled-button-text/example.json"
+					]
+				},
+				{
+					"id": "event-handling",
+					"title": "Event Handling",
+					"description": "event-handling.html",
+					"examples": ["tracking-reveals/example.json"]
+				},
+				{
+					"id": "labels-and-translations",
+					"title": "Labels and Translations",
+					"description": "labels-and-translations.html",
+					"examples": [
+						"custom-vocabulary/example.json",
+						"spanish-translation/example.json",
+						"french-translation/example.json",
+						"no-suffix/example.json",
+						"shared-labels/example.json"
+					]
+				},
+				{
+					"id": "api-reference",
+					"title": "API Reference",
+					"description": "api-reference.html",
+					"examples": []
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "content-warning via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"registration": "esm/registration.html",
+			"sections": [
+				{ "example": "esm/block-warning.json" },
+				{ "example": "esm/inline-warning.json" }
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "content-warning via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"registration": "unpkg/registration.html",
+			"sections": [
+				{ "example": "unpkg/block-warning.json" },
+				{ "example": "unpkg/inline-warning.json" }
+			]
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+	"id": "blur-mode",
+	"title": "Blur Mode (Visual Only)",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Blur Mode (Visual Only; Not Guaranteed Hidden from Reader Mode) code 6",
+		"live": "Live example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}
