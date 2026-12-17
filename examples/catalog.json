@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/content-warning",
 		"tagName": "content-warning",
 		"registrationExport": "./define.js",
-		"version": "1.3.1"
+		"version": "1.3.2"
 	},
 	"styles": ".demo-comparison {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));\n\tgap: 1rem;\n}\n",
 	"publicFiles": [
@@ -439,8 +439,8 @@
 				{
 					"file": "registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.1/content-warning.js?bundle&target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.1/content-warning.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.2/content-warning.js?bundle&target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ContentWarningElement } from 'https://esm.sh/@aarongustafson/content-warning@1.3.2/content-warning.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('content-warning')) {\n    customElements.define('content-warning', ContentWarningElement);\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "block-warning.html",
