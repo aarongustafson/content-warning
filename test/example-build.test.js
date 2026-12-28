@@ -87,7 +87,7 @@ it('rebuilds the committed demos and preserves translated container language and
 it('packs the exported catalog with every imported behavior but not authoring inputs or build tools', async () => {
 	const catalog = JSON.parse(await readFile('examples/catalog.json', 'utf8'));
 	const pkg = JSON.parse(await readFile('package.json', 'utf8'));
-	const [packed] = JSON.parse(
+	const packResult = JSON.parse(
 		execFileSync(
 			'npm',
 			['pack', '--dry-run', '--json', '--ignore-scripts'],
@@ -96,6 +96,11 @@ it('packs the exported catalog with every imported behavior but not authoring in
 			},
 		),
 	);
+	const packages = Array.isArray(packResult)
+		? packResult
+		: Object.values(packResult);
+	expect(packages).toHaveLength(1);
+	const [packed] = packages;
 	const files = packed.files.map(({ path }) => path);
 	expect(pkg.exports['./examples/catalog.json']).toBe(
 		'./examples/catalog.json',
